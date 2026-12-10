@@ -20,13 +20,9 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
   const { slug } = await params;
   const result = getProject(slug);
   if (!result.ok) return {};
-  const { title, summary, loop } = result.data;
-  return {
-    title,
-    description: summary,
-    // Feature 20 replaces this with a generated per-project card (opengraph-image.tsx).
-    openGraph: { images: [{ url: loop.poster, width: 1920, height: 1080, alt: title }] },
-  };
+  const { title, summary } = result.data;
+  // The card itself comes from the colocated opengraph-image.tsx.
+  return { title, description: summary };
 }
 
 // Only navigations tagged `dissolve` (the Next-project strip) animate: case study → case

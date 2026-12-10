@@ -33,11 +33,9 @@ export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: { default: site.name, template: `%s — ${site.name}` },
   description: `Director, editor and colorist. Selected work, craft and showreel of ${site.name}, ${site.city}.`,
-  openGraph: {
-    type: 'website',
-    siteName: site.name,
-    images: [{ url: site.assets.ogDefault, width: 1200, height: 630, alt: site.name }],
-  },
+  // No `images` here: app/opengraph-image.tsx generates the site-wide card, and each
+  // case study overrides it with its own (work/[slug]/opengraph-image.tsx).
+  openGraph: { type: 'website', siteName: site.name },
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
 };

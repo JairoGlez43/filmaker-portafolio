@@ -257,6 +257,11 @@ recipe uses blur, which motion-rules bans), `animation: none` under reduced moti
 UI: 1200×630 card: title, client · year, roles, on black with the poster dimmed.
 Logic: `opengraph-image.tsx` with `ImageResponse`, fonts loaded from `public/fonts` or fetched at build.
 Done: Sharing `/work/[slug]` in a validator shows the right image for each project.
+Built 2026-09-16: `app/opengraph-image.tsx` (site card) + `app/work/[slug]/opengraph-image.tsx`
+(one per project, `generateStaticParams`) over `components/og/OgCard` and `lib/og.ts`;
+fonts committed in `public/fonts` via `pnpm og:fonts` (Fontsource WOFF — Google's API
+serves EOT/WOFF2, which Satori cannot read). `layout.tsx` no longer points at
+`/og/default.jpg`. Cards reviewed as rendered PNGs; validator check is the developer's.
 
 ## Phase 4 — Polish & ship
 

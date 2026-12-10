@@ -10,6 +10,8 @@
 
 _Cause → fix. Only things that cost real time. One line each, newest first._
 
+- 2026-09-16 · Satori (`ImageResponse`) silently ignores the `background` shorthand for gradients and the `inset` positioning shorthand → a scrim `div` renders as nothing, with byte-identical output between builds. Use `backgroundImage` + explicit `top/left/width/height`; if a style change produces the same file hash, the property is being ignored, not cached.
+- 2026-09-16 · Google Fonts' CSS API serves **EOT** to old user agents and WOFF2 to modern ones; Satori reads neither → take OG fonts from Fontsource's static `.woff` files on jsDelivr (`pnpm og:fonts`).
 - 2026-09-12 · Next 16 `next/image` only serves the qualities listed in `images.qualities` (default `[75]`) → never pass a `quality` prop unless the config allows it.
 - 2026-09-12 · A pre-hydration inline script that sets an attribute on `<html>` (`data-js`) triggers "attributes of the server rendered HTML didn't match" → `suppressHydrationWarning` on `<html>` only (the next-themes pattern); never on children.
 - 2026-09-12 · `eslint-config-next` 16 ships the React Compiler rule `react-hooks/set-state-in-effect`: a `setState` directly in an effect body fails lint → publish external instances (Lenis, observers) with `useSyncExternalStore`, keep effects for side effects only.

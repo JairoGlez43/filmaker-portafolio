@@ -71,7 +71,14 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 - `next/image` with `fill` requires a positioned parent with a declared aspect ratio and a `sizes` prop, or it downloads the largest candidate.
 - `next/font/google` must be called at module scope in `layout.tsx`, not inside a component body.
 - Turbopack is the default bundler; if a GSAP import path misbehaves, check the docs' "Turbopack" notes before blaming GSAP.
-- `ImageResponse` import path and font loading for OG images: verify in docs at feature 20.
+- `ImageResponse` (`next/og`) renders with **Satori**, which sees none of the app's CSS.
+  Verified reading the bundled parser at feature 20: **flexbox only** (no `display: grid`);
+  gradients are read from **`backgroundImage`**, never the `background` shorthand; the
+  **`inset` shorthand is not supported** for positioning (only `box-shadow`'s `inset`
+  keyword) — use explicit `top/left` plus `width`/`height`; images need a `data:` URI
+  (no relative paths) and plain `<img>` (no `next/image`); fonts are passed as buffers
+  (`public/fonts/*.woff` via `pnpm og:fonts`), since `next/font`'s cache is unreachable.
+  Colors must be literals — the one place tokens are duplicated, in `src/lib/og.ts`.
   **Rules:** no `'use client'` in `app/`; no `dynamic`, `revalidate`, actions, route handlers, middleware; `next/link` and `next/image` always.
 
 ### Tailwind CSS v4

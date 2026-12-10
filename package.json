@@ -13,6 +13,7 @@
     "asset:video": "node scripts/encode-video.mjs",
     "asset:still": "node scripts/encode-still.mjs",
     "asset:portrait": "node scripts/encode-portrait.mjs",
+    "og:fonts": "node scripts/fetch-og-fonts.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
