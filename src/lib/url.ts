@@ -4,5 +4,5 @@
  * never fail on a missing variable.
  */
 export function siteUrl(): URL {
-  return new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000');
+  return new URL(process.env.SITE_URL ?? 'http://localhost:3000');
 }
