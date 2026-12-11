@@ -180,7 +180,7 @@ Rule: never invent an event without adding it here first.
 
 | Variable                                                                      | Used in                                              | Public?              | Purpose                                  |
 | ----------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------- | ---------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                                        | `layout.tsx` metadataBase, `sitemap.ts`, `robots.ts` | yes                  | Absolute URLs for OG/sitemap             |
+| `SITE_URL`                                                                    | `layout.tsx` metadataBase, `sitemap.ts`, `robots.ts` | no (server, build)   | Absolute URLs for OG/sitemap             |
 | `NEXT_PUBLIC_VERCEL_ENV`                                                      | `analytics.ts`                                       | yes (auto by Vercel) | Log events to console outside production |
 | No secrets. If a feature needs one, it is a scope change — stop and raise it. |
 | Rule: never hardcode a URL or key. `.env.example` lists every variable.       |

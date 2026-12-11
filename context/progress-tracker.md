@@ -19,7 +19,7 @@ and next. Update after every completed feature. A feature is checked only after 
 - **19 done 2026-09-16:** Next-project strip on every case study (wraps undertow → northern-light), `work_open {from: 'next'}`, page dissolve via native View Transitions (`<ViewTransition>` + `::view-transition` CSS, opacity only). Browser check: the fade in Chromium/Safari/Firefox; instant elsewhere
 - **18 done 2026-09-16:** `media/StillsGallery` + `scenes/12-Stills` on `/work/[slug]` (northern-light shows its 4 stills; the other four projects have `stills: []` and omit the gallery instead of rendering broken images)
 - **Phase 3 started 2026-09-15:** 17 Case-study skeleton done — `/work/[slug]` prerendered for the 5 projects (`dynamicParams = false` → unknown slugs are a static 404), title card, poster hero (no demo project has a `vimeoId`), credits table; per-project metadata (title template, summary, poster as OG until 20). The Selected Work cards no longer land on the 404. Housekeeping: the portrait source photo moved out of `public/` into `reelframe-sources/portrait/`
-- **Blockers:** `NEXT_PUBLIC_SITE_URL` not set in Vercel (production sitemap lists localhost) · iOS Safari autoplay check for 05 outstanding
+- **Blockers:** iOS Safari autoplay check for 05 outstanding
 - **⏸ HUMAN gates open:** 07 needs the 9 prologue plates (`public/img/prologue/plate-01…09.jpg`, same grade family as the hero poster) · demo hero loop/poster exist but are 576p — see Asset status
 
 ## Progress
@@ -89,6 +89,7 @@ output of `pnpm content:check` (60 files as of 2026-09-11). This table is the su
 
 _Append: date · decision · why. Keeps them from being re-litigated._
 
+- 2026-12-10 · `SITE_URL` replaces `NEXT_PUBLIC_SITE_URL`, set in Vercel for Production · only server code reads it at build (metadataBase, sitemap, robots), so it never needs the browser prefix. Verified on production: `og:image`, sitemap and case-study cards use `https://filmaker-portafolio.vercel.app`; LinkedIn needs a Post Inspector refresh because it cached the localhost preview.
 - 2026-09-11 · `content:check` separates structural errors from missing files, with `--allow-missing` for phases 1–2 · a check that passed with an empty `public/` would lie; one that always failed would be ignored. Missing files print as the ⏸ HUMAN deliverable list.
 - 2026-09-11 · `Site.assets` added to the data model (hero loop, reel poster, portrait, OG) · those assets belong to no project and needed a typed home for the check and the scenes.
 - 2026-09-11 · `/dev/content` is the one `src/` file that touches `node:fs` · it is a dev inspector deleted in 21, not part of the site.

@@ -280,7 +280,7 @@ Done: Full keyboard walkthrough from Nav to Contact recorded in `progress-tracke
 ### 23 Deploy + README
 
 UI: Live URL; repo README with a GIF/short clip of the site, the stack, and a pointer to `context/`.
-Logic: Vercel project, `main` → production, PRs → previews, `NEXT_PUBLIC_SITE_URL` set.
+Logic: Vercel project, `main` → production, PRs → previews, `SITE_URL` set.
 Done: Production URL returns the site; README renders on GitHub; `context/` linked from README as "how this was built with an agent".
 
 ## Phase 5 — Prologue, rendered (Blender → frame sequence)
